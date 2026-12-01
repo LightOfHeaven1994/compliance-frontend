@@ -2,8 +2,9 @@ import React from 'react';
 import propTypes from 'prop-types';
 import { Tooltip, TooltipPosition } from '@patternfly/react-core';
 import { WarningText } from 'PresentationalComponents';
+import { getTerm } from '@/Utilities/helpers';
 
-const WARNING_TEXT = 'Policies without systems will not have reports.';
+const WARNING_TEXT = `Policies without ${getTerm('system', { plural: true, lowercase: true })} will not have reports.`;
 
 const WithOptionalToolTip = ({ showTooltip, children }) =>
   showTooltip ? (
@@ -19,7 +20,7 @@ WithOptionalToolTip.propTypes = {
   children: propTypes.node,
 };
 
-const SystemsCountWarning = ({ count, variant }) => {
+const SystemsCountWarning = ({ count, variant = 'compact' }) => {
   let text;
 
   switch (variant) {
@@ -27,7 +28,7 @@ const SystemsCountWarning = ({ count, variant }) => {
       text = count;
       break;
     case 'compact':
-      text = 'No Systems';
+      text = `No ${getTerm('system', { plural: true })}`;
       break;
     case 'full':
       text = WARNING_TEXT;
@@ -43,10 +44,6 @@ const SystemsCountWarning = ({ count, variant }) => {
       <WarningText>{text}</WarningText>
     </WithOptionalToolTip>
   );
-};
-
-SystemsCountWarning.defaultProps = {
-  variant: 'compact',
 };
 
 SystemsCountWarning.propTypes = {
