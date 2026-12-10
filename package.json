@@ -20,7 +20,6 @@
     "@project-kessel/react-kessel-access-check": "^0.5.7",
     "@redhat-cloud-services/compliance-client": "^4.0.18",
     "@redhat-cloud-services/frontend-components": "^7.11.0",
-    "@redhat-cloud-services/frontend-components-config-utilities": "^4.14.8",
     "@redhat-cloud-services/frontend-components-notifications": "^6.11.24",
     "@redhat-cloud-services/frontend-components-remediations": "^4.11.22",
     "@redhat-cloud-services/frontend-components-utilities": "^7.5.17",
@@ -145,7 +144,7 @@
     "verify": "npm-run-all build lint test",
     "ci:verify": "npm run test:coverage",
     "nightly": "npm run ci:verify",
-    "bump:redhatservices": "npm update @redhat-cloud-services/tabletools @redhat-cloud-services/compliance-client @redhat-cloud-services/frontend-components-notifications @redhat-cloud-services/frontend-components-utilities @redhat-cloud-services/frontend-components-config @redhat-cloud-services/frontend-components @redhat-cloud-services/frontend-components-remediations @redhat-cloud-services/eslint-config-redhat-cloud-services @redhat-cloud-services/tsc-transform-imports @redhat-cloud-services/frontend-components-config-utilities --save",
+    "bump:redhatservices": "npm update @redhat-cloud-services/tabletools @redhat-cloud-services/compliance-client @redhat-cloud-services/frontend-components-notifications @redhat-cloud-services/frontend-components-utilities @redhat-cloud-services/frontend-components-config @redhat-cloud-services/frontend-components @redhat-cloud-services/frontend-components-remediations @redhat-cloud-services/eslint-config-redhat-cloud-services @redhat-cloud-services/tsc-transform-imports --save",
     "bump:patternfly": "npm update @patternfly/react-core @patternfly/react-table @patternfly/react-charts @patternfly/react-tokens @patternfly/react-icons --save",
     "postinstall": "ts-patch install",
     "docs": "jsdoc --configure .jsdoc.json"
