@@ -1,13 +1,11 @@
 import {
-  camelCase,
-  getProperty,
   uniq,
   sortingByProp,
-  orderByArray,
+  capitalizeWord,
+  stringToSentenceCase,
+  getTerm,
+  pluralizeTerm,
 } from './helpers';
-import items, {
-  severityLevels,
-} from './hooks/useTableTools/__fixtures__/items';
 
 describe('uniq', () => {
   it('should deduplicate items', () => {
@@ -79,46 +77,34 @@ describe('sortingByProp', () => {
   });
 });
 
-describe('orderByArray', () => {
-  const exampleItems = items(10);
-
-  it('sorts an array asc', () => {
-    expect(
-      orderByArray(exampleItems, 'severity', severityLevels, 'asc')
-    ).toMatchSnapshot();
-  });
-
-  it('sorts an array desc', () => {
-    expect(
-      orderByArray(exampleItems, 'severity', severityLevels, 'desc')
-    ).toMatchSnapshot();
+describe('capitalizeWord', () => {
+  it('should capitalize single word', () => {
+    const result = capitalizeWord('foobar');
+    expect(result).toEqual('Foobar');
   });
 });
 
-describe('camelCase', () => {
-  it('should camelCase a string', () => {
-    expect(camelCase('TESTCase')).toMatchSnapshot();
-    expect(camelCase('testCase')).toMatchSnapshot();
-    expect(camelCase('test-Case')).toMatchSnapshot();
-    expect(camelCase('test_Case')).toMatchSnapshot();
-    expect(camelCase('Test Case With Multiple Words')).toMatchSnapshot();
+describe('stringToSentenceCase', () => {
+  it('should apply sentence case to string', () => {
+    const result = stringToSentenceCase('this Is A Test String');
+    expect(result).toEqual('This is a test string');
   });
 });
 
-describe('getPropery', () => {
-  const object = {
-    level1: {
-      level2: {
-        level3: {
-          value: 'value-level-3',
-        },
-        value: 'value-level-2',
-      },
-    },
-  };
+describe('getTerm', () => {
+  it('getTerm returns the correct term', () => {
+    expect(getTerm('system')).toBe('System');
+    expect(getTerm('system', { plural: true })).toBe('Systems');
+    expect(getTerm('system', { lowercase: true })).toBe('system');
+    expect(getTerm('system', { plural: true, lowercase: true })).toBe(
+      'systems',
+    );
+  });
+});
 
-  it('should return values of keys', () => {
-    expect(getProperty(object, 'level1.level2.level3.value')).toMatchSnapshot();
-    expect(getProperty(object, 'level1.level2.value')).toMatchSnapshot();
+describe('pluralizeTerm', () => {
+  it('pluralizeTerm returns the correct pluralized term', () => {
+    expect(pluralizeTerm(1, 'system')).toBe('1 system');
+    expect(pluralizeTerm(4, 'system')).toBe('4 systems');
   });
 });

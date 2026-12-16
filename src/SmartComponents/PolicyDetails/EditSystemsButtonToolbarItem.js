@@ -1,39 +1,38 @@
 import React from 'react';
 import propTypes from 'prop-types';
-import { BackgroundLink, LinkButton } from 'PresentationalComponents';
+import {
+  LinkWithPermission as Link,
+  LinkButton,
+} from 'PresentationalComponents';
 import { ToolbarItem } from '@patternfly/react-core';
+import useAnchor from 'Utilities/hooks/useAnchor';
+import { getTerm } from '@/Utilities/helpers';
 
-const EditSystemsButtonToolbarItem = ({
-  to,
-  state,
-  hash,
-  backgroundLocation,
-  variant,
-  ouiaId,
-}) => {
+const EditSystemsButtonToolbarItem = ({ policy }) => {
+  const hash = useAnchor();
+
   return (
     <ToolbarItem>
-      <BackgroundLink
-        to={to}
-        state={state}
-        hash={hash}
-        backgroundLocation={backgroundLocation}
-        variant={variant}
-        ouiaId={ouiaId}
-        component={LinkButton}
+      <Link
+        to={{
+          pathname: `/scappolicies/${policy.id}/edit`,
+          hash,
+        }}
+        state={{ returnTo: { pathname: `/scappolicies/${policy.id}`, hash } }}
+        Component={LinkButton}
+        componentProps={{
+          variant: 'primary',
+          ouiaId: 'EditSystemsButton',
+        }}
       >
-        Edit systems
-      </BackgroundLink>
+        Edit {getTerm('system', { plural: true, lowercase: true })}
+      </Link>
     </ToolbarItem>
   );
 };
+
 EditSystemsButtonToolbarItem.propTypes = {
-  to: propTypes.string.required,
-  state: propTypes.object,
-  hash: propTypes.object,
-  backgroundLocation: propTypes.object,
-  variant: propTypes.string.required,
-  ouiaId: propTypes.string.required,
+  policy: propTypes.object.isRequired,
 };
 
 export default EditSystemsButtonToolbarItem;

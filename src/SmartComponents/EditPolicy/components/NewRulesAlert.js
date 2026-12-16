@@ -1,20 +1,23 @@
 import React from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import useNavigate from '@redhat-cloud-services/frontend-components-utilities/useInsightsNavigate';
 
 import { Alert, AlertActionLink } from '@patternfly/react-core';
+import { getTerm } from '@/Utilities/helpers';
 
 const NewRulesAlert = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
+
   const location = useLocation();
 
   return (
     <Alert
       variant="info"
       isInline
-      title="You selected a system that has a release version previously not included in this policy."
+      title={`You selected a ${getTerm('system', { lowercase: true })} that has a release version previously not included in this policy.`}
       actionLinks={
         <AlertActionLink
-          onClick={() => history.push({ ...location, hash: '#rules' })}
+          onClick={() => navigate({ to: location.pathname, hash: 'rules' })}
         >
           Open rule editing
         </AlertActionLink>

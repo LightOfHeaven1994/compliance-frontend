@@ -3,33 +3,41 @@ import {
   EmptyStateBody,
   EmptyState,
   EmptyStateVariant,
-  Text,
-  TextContent,
-  TextVariants,
-  Title,
+  Content,
+  ContentVariants,
   Bullseye,
 } from '@patternfly/react-core';
 import { ExclamationTriangleIcon } from '@patternfly/react-icons';
 import { WARNING_TEXT } from 'PresentationalComponents';
+import { getTerm } from '@/Utilities/helpers';
 
-const NoSystemsTableWithWarning = () => (
-  <Bullseye>
-    <EmptyState variant={EmptyStateVariant.full}>
-      <Title headingLevel="h2" size="lg" style={{ fontWeight: 'bold' }}>
-        No systems on this policy
-      </Title>
-      <EmptyStateBody>
-        <TextContent>
-          <Text component={TextVariants.p}>
-            Add systems to this policy from the systems page
-          </Text>
-          <Text style={{ color: 'var(--pf-global--warning-color--100)' }}>
-            <ExclamationTriangleIcon /> {WARNING_TEXT}
-          </Text>
-        </TextContent>
-      </EmptyStateBody>
-    </EmptyState>
-  </Bullseye>
-);
+const NoSystemsTableWithWarning = () => {
+  const systemTerm = getTerm('system', { plural: true, lowercase: true });
+  return (
+    <Bullseye>
+      <EmptyState
+        headingLevel="h2"
+        titleText={`No ${systemTerm} on this policy`}
+        variant={EmptyStateVariant.full}
+      >
+        <EmptyStateBody>
+          <Content>
+            <Content component={ContentVariants.p}>
+              Add {systemTerm} to this policy in the Edit policy modal.
+            </Content>
+            <Content
+              component="p"
+              style={{
+                color: 'var(--pf-t--global--color--status--warning--100)',
+              }}
+            >
+              <ExclamationTriangleIcon /> {WARNING_TEXT}
+            </Content>
+          </Content>
+        </EmptyStateBody>
+      </EmptyState>
+    </Bullseye>
+  );
+};
 
 export default NoSystemsTableWithWarning;
